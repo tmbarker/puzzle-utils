@@ -12,7 +12,7 @@ public sealed class Md5Provider : IDisposable
         var bytes = Encoding.UTF8.GetBytes(input);
         var hash = _hashProvider.ComputeHash(bytes);
 
-        return Convert.ToHexString(hash).ToLower();
+        return Convert.ToHexStringLower(hash);
     }
 
     public void Dispose()

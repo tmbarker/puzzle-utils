@@ -1,4 +1,5 @@
-﻿using System.Numerics;
+﻿using System.Globalization;
+using System.Numerics;
 using System.Runtime.CompilerServices;
 using System.Text.RegularExpressions;
 
@@ -28,7 +29,7 @@ public static class StringExtensions
     public static T[] ParseNumbers<T>(this string s) where T : INumber<T>
     {
         return NumberRegex.Matches(s)
-            .Select(m => T.Parse(s: m.Value.AsSpan(), provider: null))
+            .Select(m => T.Parse(s: m.Value.AsSpan(), provider: CultureInfo.InvariantCulture))
             .ToArray();
     }
 
